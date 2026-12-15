@@ -1,8 +1,10 @@
 # 星潮游戏
 
-[星潮遗歌](https://nisen0808-web.github.io/star-tide-games/)　·　[雾帆港 · 守灯人](https://nisen0808-web.github.io/star-tide-games/living/)
+[星潮遗歌](https://nisen0808-web.github.io/star-tide-games/)　·　[雾帆港 · 守灯人](https://nisen0808-web.github.io/star-tide-games/living/)　·　[雾港 · 网页试玩](https://nisen0808-web.github.io/star-tide-games/fog-harbor/)
 
 《星潮遗歌》是回合制 RPG，包含第一章剧情和实时采晶挑战。《雾帆港 · 守灯人》使用动态世界，支持单机和连接自己的世界服务。两个项目共享同一份由 Git 固定版本的[潮汐引擎](https://github.com/nisen0808-web/star-tide-rpg)。
+
+《雾港》仅提供可运行的网页版，开发工程单独维护。
 
 ## 构建与测试
 

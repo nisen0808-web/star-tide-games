@@ -11,32 +11,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
           submodules: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: npm ci
+      - run: npm audit --audit-level=high
       - run: npx playwright install --with-deps chromium
       - run: npm run test:all
-  dependency-report:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
+      - run: sha256sum dist/index.html dist-living/index.html
+      - uses: actions/upload-artifact@v6
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Review installed versions and resolve maintenance candidates without running their code
-        run: |
-          npm audit --json > "$RUNNER_TEMP/before.json" || test "$?" -eq 1
-          node -e 'let a=require(process.argv[1]); if(!a.vulnerabilities) process.exit(1); for(const [name,v] of Object.entries(a.vulnerabilities))console.log(name,v.severity,v.range,v.fixAvailable)' "$RUNNER_TEMP/before.json"
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact vite@latest esbuild@latest playwright@latest
-          npm pkg get devDependencies
-          sha256sum package-lock.json
-          cat package-lock.json
-          npm audit --audit-level=high
+          name: playable-builds
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            dist/index.html
+            dist-living/index.html
