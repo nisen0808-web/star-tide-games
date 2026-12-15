@@ -1,0 +1,33 @@
+name: Verify browser releases
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-release.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'nisen0808-web/star-tide-games'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Verify the approved artifact and stage the two public HTML blobs without moving any branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/nisen0808-web/star-tide-games/actions/artifacts/16901604898/zip > games.zip
+          echo 'e3fc62096e73280b3c89098852b5836697f3e0cb36752dfe5f99d452fe83eb0d  games.zip' | sha256sum -c -
+          unzip -p games.zip dist/index.html > chapter.html
+          unzip -p games.zip dist-living/index.html > living.html
+          echo 'a45f9a5e89efa2cb5bbd87dbc157ca3e77fa11667524e45dc694bfe9e943311c  chapter.html' | sha256sum -c -
+          echo '6aa57b2c35ee8deb907ff4d1e365455c6e031030bb7c748bca793adcfd3fea91  living.html' | sha256sum -c -
+          for file in chapter.html living.html; do
+            expected=$(git hash-object "$file")
+            actual=$(jq -n --rawfile content "$file" '{content:$content,encoding:"utf-8"}' | gh api --method POST repos/nisen0808-web/star-tide-games/git/blobs --input - --jq .sha)
+            test "$expected" = "$actual"
+            echo "Verified $file $actual"
+          done
