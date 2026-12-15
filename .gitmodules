@@ -1,0 +1,6 @@
+[submodule "vendor/tide"]
+	path = vendor/tide
+	url = https://github.com/nisen0808-web/star-tide-rpg.git
+[submodule "vendor/Phyrex"]
+	path = vendor/Phyrex
+	url = https://github.com/nisen0808-web/Phyrex.git

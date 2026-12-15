@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>星潮遗歌</title>
+    <meta name="claude:search" content="《星潮遗歌》第一章：一款原创的中文科幻日式回合制 RPG，可直接在浏览器里游玩。玩家在漂浮小镇、礁滩和洞窟之间探索、对话、购物，并在回合制战斗中用属性克制与多人共鸣技击败敌人。画面是代码绘制的日系高清风格，配有合成音乐。也可称为 JRPG、角色扮演游戏、网页游戏。" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #05070d;
+        overflow: hidden;
+        font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: none;
+      }
+      #stage {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #pad {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        display: none;
+      }
+      #pad.show {
+        display: block;
+      }
+      #pad button {
+        position: absolute;
+        pointer-events: auto;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 2px solid rgba(154, 240, 255, 0.55);
+        background: rgba(12, 24, 52, 0.45);
+        color: #dff6ff;
+        font-size: 22px;
+        font-weight: 700;
+        touch-action: none;
+      }
+      #pad button.on {
+        background: rgba(110, 200, 255, 0.5);
+      }
+      #pad .u { left: 84px; bottom: 148px; }
+      #pad .d { left: 84px; bottom: 28px; }
+      #pad .l { left: 24px; bottom: 88px; }
+      #pad .r { left: 144px; bottom: 88px; }
+      #pad .a { right: 28px; bottom: 96px; width: 72px; height: 72px; }
+      #pad .b { right: 112px; bottom: 36px; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="pad">
+      <button class="u" data-act="up">▲</button>
+      <button class="d" data-act="down">▼</button>
+      <button class="l" data-act="left">◀</button>
+      <button class="r" data-act="right">▶</button>
+      <button class="a" data-act="confirm">确</button>
+      <button class="b" data-act="cancel">取</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雾帆港 · 守灯人 | Phyrex Engine</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:#071b25;color:#fff8e3;font-family:"Microsoft Yahei","PingFang SC",sans-serif}
+body{height:100dvh;display:grid;place-items:center;user-select:none}
+#frame{width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;isolation:isolate;touch-action:none}
+#mount,#hud,#combat,#veil,#connection,#load{position:absolute;inset:0}
+#mount{display:grid;place-items:center}
+#hud{pointer-events:none;background:linear-gradient(#0d2430b3,transparent 21%,transparent 69%,#07192791)}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;outline-offset:.24cqw;pointer-events:auto;transition:filter .14s,transform .14s}button:hover{filter:brightness(1.16);transform:translateY(-.13cqw)}button:active{transform:translateY(.09cqw)}button:disabled{cursor:default;opacity:.53;filter:none;transform:none}button:focus-visible{outline:2px solid #ffe994}
+#mast{position:absolute;top:2cqw;left:2.6cqw;display:flex;align-items:center;gap:1.12cqw;text-shadow:0 .1cqw .45cqw #0a2637}
+#emblem{height:4.2cqw;width:4.2cqw;filter:drop-shadow(0 .15cqw .2cqw #12364c77)}
+#place{font-family:"STSong","SimSun",serif;font-size:2.48cqw;font-weight:bold;letter-spacing:.2cqw;line-height:1.15}
+#eyebrow,.small,.kicker{font-size:.85cqw;letter-spacing:.18cqw;font-weight:700;color:#ffde91}
+#date{display:block;font:600 .95cqw/1.9 sans-serif;letter-spacing:.08cqw}
+#status{position:absolute;right:2.5cqw;top:2cqw;background:#0a2530ed;padding:.76cqw 1.25cqw;display:flex;gap:1.65cqw;align-items:center;border:1px solid #ffedc240;border-radius:2.8cqw;box-shadow:0 .28cqw .8cqw #13243436}
+.metric{font-size:1.1cqw;line-height:1.5;display:flex;align-items:center;gap:.46cqw;white-space:nowrap}.metric b{font-variant-numeric:tabular-nums;font-size:1.32cqw}
+.sym{font-size:1.2cqw;color:#f8cb6b}.hp{color:#ff8d77}.sp{color:#70e1c5}
+#task{position:absolute;left:2.8cqw;top:8.15cqw;padding:1cqw 1.45cqw 1.15cqw 1.2cqw;max-width:32cqw;background:linear-gradient(108deg,#0b2735ef,#113442d5);border-left:.24cqw solid #ffce72;border-radius:0 .64cqw .64cqw 0;box-shadow:0 .3cqw .72cqw #0921292b;text-align:left}
+#task strong{font-size:1.45cqw;letter-spacing:.05em;display:block;margin:.37cqw 0 .3cqw}
+#goal{color:#d6eaea;font-size:1.09cqw;line-height:1.55}
+#notice{position:absolute;max-width:60cqw;bottom:10.5cqw;left:50%;transform:translateX(-50%);font-size:1.24cqw;line-height:1.5;padding:.68cqw 1.5cqw;text-align:center;background:#06222ff2;border:1px solid #ffe2a672;border-radius:.55cqw;box-shadow:0 .3cqw .7cqw #0d21364d;white-space:pre-line}
+#actions{position:absolute;left:2.7cqw;right:2.7cqw;bottom:2.38cqw;display:flex;gap:.58cqw;align-items:stretch}
+#actions button,.combatKey{padding:1.05cqw 1.34cqw;border:1px solid #ede8d76b;border-radius:.54cqw;background:#0a2735ed;font-size:1.26cqw;box-shadow:0 .25cqw .6cqw #041c2d45;display:flex;align-items:center;justify-content:center;gap:.65cqw;font-weight:600}
+kbd{font:600 .98cqw/1.48cqw monospace;display:inline-block;min-width:1.58cqw;padding:0 .22cqw;border:1px solid currentColor;border-radius:.27cqw;text-align:center;color:#cedcd9}
+#actions button#next{margin-left:auto;background:linear-gradient(#ffdc89,#f0b24e);color:#192d30;border-color:#fff0b9;min-width:18cqw;font-size:1.4cqw}#next kbd{color:#5d4822}
+#indicator{position:absolute;right:2.7cqw;top:6.7cqw;background:#102d38d9;border-radius:1.6cqw;padding:.42cqw .9cqw;color:#d6f4e6;font-size:.95cqw}
+#tips{position:absolute;bottom:.55cqw;left:2.85cqw;font-size:.93cqw;letter-spacing:.055em;text-shadow:0 1px 4px black;color:#f2efe4}
+#veil,#connection,#load{background:#04172482;display:grid;place-items:center;backdrop-filter:blur(5px)}
+.panel{width:44cqw;max-height:50cqw;overflow:auto;padding:2.35cqw 2.6cqw;background:linear-gradient(148deg,#153847,#091e2b);border:.1cqw solid #b8b693a6;border-radius:.9cqw;box-shadow:0 .75cqw 4cqw #00131e75}
+.head{display:flex;align-items:center;justify-content:space-between}
+h1,h2,p{margin:0}h2{font:700 2.02cqw/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.08em}
+.x{padding:.25cqw .64cqw;font-size:1.05cqw;color:#f8e4ae;background:#214452;border:1px solid #f3dfb348;border-radius:.32cqw}
+#context,.desc{font-size:1.16cqw;color:#c4d8df;line-height:1.78;margin:.6cqw 0 1.3cqw;white-space:pre-line}
+#list{display:grid;gap:.56cqw}
+.row{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:1cqw;width:100%;font-size:1.26cqw;padding:.98cqw 1.12cqw;border:1px solid #94c2d238;background:#234a58;border-radius:.42cqw;line-height:1.45}
+.row b{display:block}.row small{display:block;font-size:1.02cqw;line-height:1.6;color:#b9d5db}.row em{font-size:1.14cqw;white-space:nowrap;color:#ffdc88;font-style:normal}
+.row:focus-visible,.row:hover{border-color:#f9ce7c;background:#2e5660}
+#combat{pointer-events:none}#pads{position:absolute;bottom:1.3cqw;right:1.6cqw;display:flex;gap:.62cqw}
+@media(pointer:fine){#pads{display:none}}
+.combatKey{font-size:1.17cqw;padding:.91cqw 1.03cqw;touch-action:none}
+#pause{position:absolute;right:1.7cqw;top:1.5cqw}
+#withdraw{position:absolute;top:63%;left:45%;width:10%;background:#692d35}
+#move{display:none;position:absolute;left:2cqw;bottom:1.1cqw}.pad{font-size:2cqw;padding:1.28cqw;background:#0a2633bf;border-radius:.68cqw}
+#load{background:#0b2734;text-align:center}#load strong{font:700 3cqw/2 serif;letter-spacing:.36em}#load p{font-size:1.3cqw;color:#d9eae8;white-space:pre-line}
+#recover .row{margin:1cqw auto 0;width:fit-content;min-width:28cqw;justify-content:center}
+input{display:block;user-select:auto;width:100%;margin:.76cqw 0;padding:1cqw;border:1px solid #54757c;background:#082533;border-radius:.54cqw;font-size:1.28cqw}
+#formError{color:#ffcaab;font-size:1.16cqw}#onlineInfo{color:#c8fff1}
+#portraitHint{display:none}
+@media (pointer:coarse){#move{display:flex;gap:.3cqw}#actions kbd,#tips{display:none}#actions button{font-size:1.58cqw;min-height:4.6cqw}#pads{bottom:1.1cqw}.combatKey{font-size:1.5cqw;padding:1.38cqw}}
+@media (orientation:portrait){#portraitHint{display:block;position:fixed;bottom:9vh;font-size:14px;color:#c9e1e2;letter-spacing:.1em}}
+</style></head>
+<body>
+<main id="frame">
+<div id="mount"></div>
+<div id="hud" hidden>
+<div id="mast">
+<svg id="emblem" viewBox="0 0 64 64" fill="none" stroke="#ffde8c" stroke-width="2.2" aria-hidden="true">
+<circle cx="32" cy="32" r="28" fill="#0a2737" stroke-width="1.5"/><circle cx="32" cy="32" r="23" stroke-dasharray="1 5" />
+<path d="M32 6 37 27 54 32 37 37 32 58 27 37 10 32 27 27Z" fill="#f4be65" stroke="none"/><path d="M32 6V32L27 27ZM54 32H32L37 27ZM32 58V32L37 37ZM10 32H32L27 37Z" fill="#fff1bc" stroke="none"/><circle cx="32" cy="32" r="4" fill="#0d3c48"/>
+</svg>
+<div><div id="place">雾帆港</div><span id="date"></span></div></div>
+<div id="status">
+<span class="metric"><span class="sym hp">♥</span>生命 <b id="hp"></b></span>
+<span class="metric"><span class="sym sp">ϟ</span>体力 <b id="sp"></b></span>
+<span class="metric"><span class="sym">◈</span>潮币 <b id="money"></b></span>
+</div>
+<div id="indicator"></div>
+<button id="task" data-ui="log"><span class="kicker" id="chapter"></span><strong id="title"></strong><span id="goal"></span></button>
+<div id="notice" role="status" hidden></div>
+<nav id="actions">
+<button data-ui="work"><kbd>1</kbd>工作</button>
+<button data-ui="shop"><kbd>2</kbd>市集</button>
+<button data-ui="bag"><kbd>3</kbd>背包</button>
+<button data-ui="map"><kbd>4</kbd>航图</button>
+<button data-ui="rest"><kbd>5</kbd>休息</button>
+<button data-ui="log"><kbd>6</kbd>见闻</button>
+<button id="next" data-ui="next"><kbd>E</kbd><span id="primary"></span> →</button></nav>
+<div id="tips">WASD 移动　·　点击地面行走　·　点击人物交谈　·　Esc 返回</div>
+</div>
+<div id="combat" hidden>
+<div id="move"><button class="pad" data-key="left">←</button><button class="pad" data-key="up">↑</button><button class="pad" data-key="down">↓</button><button class="pad" data-key="right">→</button></div>
+<button class="combatKey" id="pause" data-key="pause">暂停</button>
+<button class="combatKey" id="withdraw" data-key="cancel" hidden>撤离</button>
+<div id="pads"><button class="combatKey" data-key="attack">J　连击</button><button class="combatKey" data-key="heavy">K　潮涌</button><button class="combatKey" data-key="dodge">闪避</button></div></div>
+<div id="veil" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+<div class="head"><h2 id="heading"></h2><button class="x" id="back">返回　×</button></div>
+<p id="context"></p><div id="list"></div></section></div>
+<div id="load"><div><span class="kicker">PHYREX　/　TIDE ENGINE</span><br><strong>雾帆港</strong><p id="loading">正在唤醒小岛…</p><div id="recover"></div></div></div>
+<div id="connection" hidden><form class="panel" id="login" autocomplete="off">
+<span class="kicker">PHYREX　/　PERSISTENT WORLD</span>
+<h2>连接持久世界</h2><p class="desc">只连接当前站点的世界服务。令牌仅用于本次会话。<br><span id="onlineInfo"></span></p>
+<input id="wid" placeholder="世界 ID" required aria-label="世界 ID"><input id="pid" placeholder="玩家 ID" required aria-label="玩家 ID">
+<input id="credential" type="password" placeholder="访问令牌" required aria-label="访问令牌" autocomplete="off">
+<p id="formError"></p><button type="submit" class="row">连接已有角色　→</button></form></div>
+</main><div id="portraitHint">建议横屏游玩</div>
+<!--app-->
+</body></html>
+

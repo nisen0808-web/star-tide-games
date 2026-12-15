@@ -1,0 +1,13 @@
+/src/engine/
+/node_modules/
+/dist/
+/dist-*/
+/.verify/
+/.art-test-*/
+/.vite/
+/test-results/
+/playwright-report/
+*.log
+.env
+.env.*
+.DS_Store
