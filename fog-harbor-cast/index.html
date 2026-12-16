@@ -2473,6 +2473,39 @@ dialog.portSelect{width:min(690px,94vw)}
  #creation9 .previewC{min-height:143px}
  #creation9 .shadesC>span{margin:0}
 }
+/* Keep the parts library legible without obscuring the face on small screens. */
+#creation9 .partsNav9{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:9px 0}
+#creation9 .partsNav9 button{border:1px solid transparent;background:#0c2224;padding:5px 1px;border-radius:5px;color:#bbd1c9;font-size:14px;letter-spacing:1px}
+#creation9 .partsNav9 [aria-pressed=true]{color:#ffdb97;background:#433b28;border-color:#c79a5d}
+#creation9 .donors9{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#creation9 .donors9 button{overflow:hidden;position:relative;display:grid;min-width:0;padding:0;min-height:32px;background:#102629;border:1px solid #52716d;border-radius:6px}
+#creation9 .donors9 canvas{width:100%;height:auto;display:block;object-fit:cover;max-height:80px}
+#creation9 .donors9 button span{position:absolute;bottom:0;left:0;color:#f9f5ee;background:#081519b3;border-top-right-radius:6px;font-size:11px;padding:1px 5px}
+#creation9 .donors9 button[aria-pressed=true]{box-shadow:0 0 0 1px #ffd48b;border-color:#ffd48b}
+#creation9 .donors9 button[aria-pressed=true] span{background:#ffda96;color:#39280e;font-weight:700}
+#creation9 .donors9 button:hover{border-color:#edf2c4}
+#creation9 #partSummary9{font-size:13px;color:#bad2ca;display:flex;align-items:center;justify-content:space-between;margin:6px 0 2px}
+#creation9 #resetPart9{font-size:12px;background:none;border:0;color:#eac68c;min-height:26px;padding:2px}
+#creation9 .partShape9 .fineRow>span{min-width:60px}
+#creation9 .partShape9 .fineRow,#creation9 [data-pane="2"] .fineRow{padding-block:6px}
+#creation9 .faceActions9 button{padding-inline:3px}
+#creation9 .faceActions9 button:disabled{opacity:.48}
+#creation9 .shadesC#dyes9{margin:16px 0}
+#creation9 .cCenter:has([data-pane="1"]:not([hidden])) #lookHeader9{display:none}
+@media(min-width:751px) and (max-height:840px){
+ #creation9 .donors9 canvas{max-height:63px}
+ #creation9 .partsNav9{margin:5px 0 8px}
+ #creation9 .partShape9 .fineRow,#creation9 [data-pane="2"] .fineRow{padding-block:3px}
+ #creation9 .faceActions9 button{margin-top:7px}
+}
+@media(max-width:750px){
+ #creation9 .partsNav9 button{font-size:13px;min-height:33px;letter-spacing:0}
+ #creation9 .donors9{gap:5px}
+ #creation9 .faceActions9{gap:4px}
+ #creation9 #partSummary9,#creation9 .faceActions9 button{font-size:12px}
+ #creation9 .donors9 button span{font-size:10px;padding:1px 3px}
+ #creation9 .partShape9 .fineRow{padding-block:3px}
+}
 </style></head>
 <body>
 <main id="world">
@@ -2511,11 +2544,11 @@ dialog.portSelect{width:min(690px,94vw)}
 <div style="letter-spacing:.48em;color:#a5d5c8;font-size:13px">FOG HARBOR</div>
 <div style="font-size:clamp(36px,7vw,78px);font-weight:700;letter-spacing:.32em;text-indent:.32em;margin:12px">雾港</div>
 <div style="font-size:16px;letter-spacing:.22em">幸存者 · 雾中的另一边</div>
-<progress id="castProgress" max="13714314" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
+<progress id="castProgress" max="13723800" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
 <div id="castNote" role="status" style="color:#aad4cb">正在载入街区和人物…</div>
 <button hidden id="castRetry" style="margin:18px auto;color:white;background:#225359;padding:10px 25px;border-radius:5px;border:none">重试</button></section>
 <script>(async()=>{
- const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-79bfcaae5af2d68b.bin",737280,"79bfcaae5af2d68bcf2bdf299c1dc47da0e9a01f2732af613d41c564b895f52e"],["cast-fc7e78001feefcea.bin",443274,"fc7e78001feefcea19691fd0068057af9d12749edb2a9ca3f64a14b713f353e1"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,1817921];
+ const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-8ea2be49351e2ab1.bin",737280,"8ea2be49351e2ab192556b2b55316e4a2c9910dd11f0ec411a820920dbb97c7a"],["cast-27cdc082a8ad40c8.bin",452760,"27cdc082a8ad40c80eb18f5bf0e43ec7dfb029f25659daaf64fe0a45e568e06c"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,1836480];
  const note=document.getElementById('castNote'),bar=document.getElementById('castProgress'),overlay=document.getElementById('castLoad');
  let n=0,idx=0;const parts=[];
  async function next(){
