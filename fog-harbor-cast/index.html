@@ -2252,7 +2252,136 @@ dialog.portSelect{width:min(690px,94vw)}
 #viewLabel9{background:linear-gradient(90deg,transparent,#10222bc9,transparent);pointer-events:none}
 #world #avatar{width:100%;height:100%;margin:0;object-fit:cover}
 </style>
-</head>
+<style>/* Character fitting room. The preview and vital stats stay together. */
+#creation9{--cMint:#a6ebd4}
+#creation9 [hidden]{display:none!important}
+#creation9 .createGrid{display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);gap:14px}
+#creation9 .cLeft{gap:9px;grid-column:auto;display:flex;flex-direction:column}
+#creation9 .identityC{display:grid;grid-template-columns:minmax(112px,1fr) auto;gap:8px 10px}
+#creation9 .cTitle{margin:0 0 5px}
+#creation9 .identityC .cTitle,#creation9 .ageLine{grid-column:1/-1;margin:0}
+#creation9 .nameC{gap:8px}
+#creation9 .sexC{margin:0}
+#creation9 .sexC button{min-width:38px}
+#creation9 .ageLine{display:flex;align-items:center;gap:12px;color:#b7cec5;font-size:12px}
+#creation9 input[type=range]{min-width:0;flex:1;min-height:23px;padding:0;margin:0;accent-color:#f6c47a;background:none;cursor:pointer}
+#creation9 .previewC{flex:1;min-height:265px;border:none;background:radial-gradient(ellipse at 45% 35%,#ab9a77 0%,#4c6261 39%,#1c333a 77%,#112430)}
+#creation9 .previewC button{z-index:2}
+#creation9 .previewC #heroTurn9{object-fit:contain}
+#creation9 .metricsC{justify-content:space-between;gap:5px}
+#creation9 .metricsC span{text-align:left;white-space:nowrap}
+#creation9 .metricsC b{margin:3px 0 0;font:600 17px/1.35 system-ui;display:block;font-variant-numeric:tabular-nums}
+#creation9 #ageGain9{border-top:1px solid var(--cLine);margin-top:7px;padding-top:8px;font-size:13px;line-height:1.45;color:#ade4ce}
+#creation9 .sculptNav{display:flex;margin-bottom:10px;border-bottom:1px solid #b5e4c12b}
+#creation9 .sculptNav button{flex:1;position:relative;color:#bed5cb;padding:7px 0 11px;background:transparent;font-size:15px;border:0;letter-spacing:1.5px}
+#creation9 .sculptNav button[aria-pressed=true]{color:#ffdf9d}
+#creation9 .sculptNav button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;left:12%;right:12%;height:2px;background:#f7c677}
+#creation9 .faceGallery,#creation9 .bodyGallery,#creation9 .hairC{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0}
+#creation9 .faceGallery button,#creation9 .bodyGallery button{display:grid;align-content:start;justify-items:center;line-height:1.3;border-radius:7px;overflow:hidden;background:linear-gradient(#334e4d,#183030);padding:0 0 5px}
+#creation9 .faceGallery canvas,#creation9 .bodyGallery canvas{width:100%;margin-bottom:5px;background:radial-gradient(ellipse at 55% 40%,#73817a,#192f36 95%);pointer-events:none}
+#creation9 .faceGallery b{font-size:13px;letter-spacing:.4px}
+#creation9 .faceGallery small{font-size:11px;font-weight:400}
+#creation9 .faceGallery button[aria-pressed=true],#creation9 .bodyGallery button[aria-pressed=true]{box-shadow:0 0 0 1px #f3c77e;border-color:#efbf6d;background:#514736}
+#creation9 .faceGallery button:hover,#creation9 .bodyGallery button:hover{border-color:#eddaaf}
+#creation9 .bodyGallery,#creation9 .hairC{grid-template-columns:repeat(5,minmax(0,1fr))}
+#creation9 .bodyGallery{margin-bottom:24px}
+#creation9 .shadesC{gap:5px;min-height:38px}
+#creation9 .shadesC>span{min-width:32px;color:#c6dacf}
+#creation9 .shadesC button{display:grid;place-content:center;border:0;background:transparent;width:min(9.8%,38px);height:36px;padding:0}
+#creation9 .shadesC button:before{display:block;width:23px;height:23px}
+#creation9 [data-pane]>small{margin:9px 0 2px;line-height:1.6}
+#creation9 .fineRow{display:flex;align-items:center;gap:18px;padding:12px 4px;font-size:14px;border-bottom:1px solid #91c9b51c}
+#creation9 .fineRow output{min-width:52px;text-align:right;color:var(--cGold);font-variant-numeric:tabular-nums}
+#creation9 #undoFace9{margin:20px 0 0;padding:7px 14px}
+#creation9 .storyC{margin-top:13px}
+#creation9 .storyC select{min-height:38px}
+#creation9 .ageRule9{border-top:1px solid var(--cLine);padding-top:12px;color:#f4d298;line-height:1.7}
+#creation9 .pointsC{padding-top:5px}
+#creation9 .cRow{min-height:33px}
+#creation9 .cRight .cRow button{min-height:27px}
+#creation9 .cRight .cRow b{min-width:35px}
+#creation9 button:focus-visible,#creation9 input:focus-visible{outline:2px solid var(--cGold);outline-offset:2px}
+#portRun:not(.openingCast) [data-op=create]{display:none}
+#portRun.openingCast [data-op=create]{background:#a4e7d2;color:#0e2426}
+@media(min-width:751px){
+ #creation9 .cLeft{position:sticky;align-self:start;top:0;min-height:min(557px,calc(95dvh - 230px))}
+ #creation9 .previewC{min-height:clamp(198px,35dvh,354px)}
+ #creation9 .cCenter{min-height:517px}
+ #creation9 .cLeft{background:linear-gradient(145deg,#233f3c,#0d2426)}
+}
+@media(max-width:930px){
+ #creation9 .createGrid{gap:8px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ #creation9 .faceGallery,#creation9 .bodyGallery{gap:6px}
+ #creation9 .nameC span{display:none}
+ #creation9 .sexC button{min-width:30px}
+ #creation9 .identityC{grid-template-columns:minmax(66px,1fr) auto}
+ #creation9 .shadesC{gap:3px}
+ #creation9 .metricsC b{font-size:15px}
+}
+@media(max-width:750px){
+ #creation9 .createGrid{display:flex;flex-direction:column}
+ #creation9 .cLeft{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:45% minmax(0,1fr);gap:6px 10px;background:linear-gradient(130deg,#1e3c3a,#102729);box-shadow:0 6px 10px #091d20a8}
+ #creation9 .identityC{display:flex;flex-direction:column;gap:4px;justify-content:center}
+ #creation9 .identityC .cTitle{padding:0;border:none}
+ #creation9 .previewC{grid-column:1;grid-row:1/3;min-height:174px}
+ #creation9 .ageLine{gap:4px}
+ #creation9 .ageLine input{width:75%}
+ #creation9 .metricsC{display:grid;grid-template-columns:auto auto;gap:4px}
+ #creation9 .metricsC b{margin:2px 0 0;font-size:14px}
+ #creation9 .metricsC span{font-size:11px}
+ #creation9 .metricsC span:last-child{display:none}
+ #creation9 #ageGain9{font-size:11px;margin-top:3px;padding-top:4px}
+ #creation9 .faceGallery canvas{max-height:105px;object-fit:contain}
+ #creation9 .faceGallery b{font-size:12px}
+ #creation9 .hairC{gap:4px}
+ #creation9 .hairC button{font-size:13px;padding:0}
+ #creation9 .sexC{gap:3px;flex-wrap:nowrap}
+ #creation9 .sexC label{font-size:12px;gap:1px}
+ #creation9 #creatorAge{width:44px;padding:3px;appearance:textfield}
+ #creation9 .sexC button{padding:0;min-width:25px}
+ #creation9 #tryRun9,#creation9 #focusFace9,#creation9 #castSwitch9{padding:3px 5px;font-size:11px;min-height:24px}
+ #creation9 .shadesC button:before{width:21px;height:21px}
+ #creation9 .shadesC>span{min-width:26px;font-size:13px;margin-right:1px}
+ #creation9 .cRight .cRow button{min-height:36px}
+ #creation9 .cRow{min-height:40px}
+}
+@media(max-height:610px){#creation9 .cLeft{position:static}}
+@media(max-width:370px){
+ #creation9 .cLeft{padding:7px;grid-template-columns:43% minmax(0,1fr);gap:6px}
+ #creation9 .shadesC button:before{width:18px;height:18px}
+ #creation9 .faceGallery b{font-size:11px}
+ #creation9 .metricsC b{font-size:13px}
+ #creation9 .metricsC span{font-size:10px}
+ #creation9 #viewLabel9{display:none}
+ #creation9 .previewC #castSwitch9{bottom:0}
+}
+@media(min-width:751px) and (max-height:840px){
+ #creation9 .cLeft{padding:9px 12px;gap:6px;min-height:0}
+ #creation9 .previewC{min-height:clamp(190px,calc(95dvh - 474px),303px)}
+ #creation9 .identityC{row-gap:5px}
+ #creation9 #ageGain9{margin-top:4px;padding-top:4px}
+ #creation9 .cCenter{padding:8px 12px;min-height:448px}
+ #creation9 .faceGallery{margin-block:6px}
+ #creation9 .faceGallery canvas{max-height:clamp(60px,9.8vh,82px);object-fit:contain;margin-bottom:1px}
+ #creation9 .faceGallery b{font-size:12px}
+ #creation9 .faceGallery small{line-height:1.15}
+ #creation9 .hairC{margin:5px 0}
+ #creation9 .shadesC{min-height:33px}
+ #creation9 .sculptNav{margin-bottom:6px}
+ #creation9 .sculptNav button{padding:5px 0 8px}
+ #creation9 [data-pane]>small{margin-top:4px}
+ #creation9 .fineRow{padding-block:9px}
+}
+@media(max-width:560px){
+ #creation9 .faceGallery canvas{height:auto;max-height:60px;object-fit:contain;margin-bottom:2px}
+ #creation9 .faceGallery b{font-size:12px}
+ #creation9 .faceGallery small{line-height:1.1}
+ #creation9 .hairC{margin:6px 0}
+ #creation9 .shadesC{min-height:35px}
+ #creation9 .sculptNav{margin-bottom:5px}
+ #creation9 .sculptNav button{padding:4px 0 9px}
+}
+</style></head>
 <body>
 <main id="world">
  <canvas id="field" tabindex="0" aria-label="雾港半岛，方向键移动，E 交互，B 建造"></canvas>
@@ -2289,12 +2418,12 @@ dialog.portSelect{width:min(690px,94vw)}
 <script type="application/octet-stream" id="cast-m"></script><script type="application/octet-stream" id="cast-f"></script><script type="application/octet-stream" id="cast-z"></script><section id="castLoad" style="z-index:99999;position:fixed;inset:0;background:radial-gradient(ellipse at 48% 72%,#294c50,#09171e 73%);color:#f9e7c6;text-align:center;display:grid;place-content:center">
 <div style="letter-spacing:.48em;color:#a5d5c8;font-size:13px">FOG HARBOR</div>
 <div style="font-size:clamp(36px,7vw,78px);font-weight:700;letter-spacing:.32em;text-indent:.32em;margin:12px">雾港</div>
-<div style="font-size:16px;letter-spacing:.22em">东京 · 雾中的另一边</div>
-<progress id="castProgress" max="10419493" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
+<div style="font-size:16px;letter-spacing:.22em">幸存者 · 雾中的另一边</div>
+<progress id="castProgress" max="10427612" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
 <div id="castNote" role="status" style="color:#aad4cb">正在载入街区和人物…</div>
 <button hidden id="castRetry" style="margin:18px auto;color:white;background:#225359;padding:10px 25px;border-radius:5px;border:none">重试</button></section>
 <script>(async()=>{
- const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-9143a712452ac14e.bin",737280,"9143a712452ac14e2010437095835f09ae5f93cc0766ee761e4048c2c7393e20"],["cast-310516f4b868fe0e.bin",97573,"310516f4b868fe0eca10f5cbf5170722e4e37ddab3a95f67c90649761662f350"]],sizes=[7481276,6476720,7339616,1778432];
+ const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-8018f2e2190a1ced.bin",737280,"8018f2e2190a1ced3937ef0daf26c63d6f8694929495447a2c17e0b74220bde4"],["cast-d298cbbb8679707a.bin",105692,"d298cbbb8679707abb6a6c63e5eb124e1df028fe0a2ef067e36038913e32d74a"]],sizes=[7481276,6476720,7339616,1796684];
  const note=document.getElementById('castNote'),bar=document.getElementById('castProgress'),overlay=document.getElementById('castLoad');
  let n=0,idx=0;const parts=[];
  async function next(){
@@ -2323,7 +2452,7 @@ dialog.portSelect{width:min(690px,94vw)}
  client.textContent=new TextDecoder().decode(new Uint8Array(data,p));
  document.body.append(client);
  const deadline=performance.now()+30000;
- while(!document.querySelector('#portRun .portMask')){
+ while(!document.querySelector('#portRun .portMask,#creation9,#modal[open]')){
    if(performance.now()>deadline)throw Error('startup');
    await new Promise(resolve=>setTimeout(resolve,50));
  }
