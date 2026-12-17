@@ -2858,6 +2858,131 @@ dialog.portSelect{width:min(690px,94vw)}
  #range25 footer>div{width:auto}
  #range25 footer button{flex:initial;font-size:12px}
 }
+
+/* The needle points in projected street coordinates. Edge light is passive. */
+#world .td22-signal .td26-bearing{flex:none;color:var(--td22-accent);transform:rotate(var(--td26-bearing,0deg))}
+#world .td22-signal:not([data-bearing]) .td26-bearing{visibility:hidden}
+#world .td22-signal[data-phase="street"]{opacity:1;pointer-events:none;cursor:default;--td22-accent:#ffd19b;background:linear-gradient(155deg,#482f25f5,#17282df5);border-color:#f7b27c91}
+#world .td22-signal[data-phase="street"] .td26-open{display:none}
+#world .td22-signal[data-pressure="near"]{--td22-accent:#ffba77;border-color:#e99860}
+#world .td22-signal[data-pressure="contact"]{--td22-accent:#ffb3a0;border-color:#f88a6e;background:linear-gradient(148deg,#692f29f7,#321f23f2);box-shadow:inset 3px 0 #ff8069,0 4px 16px #170e1160}
+#world .td22-signal[data-bearing]:is([data-pressure="near"],[data-pressure="contact"])::after{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 19% 19% at var(--td26-edge),#ffb965a3,#ffaa594d 20%,transparent 95%);
+}
+#world .td22-signal[data-bearing][data-pressure="contact"]::after{
+  background:radial-gradient(ellipse 23% 23% at var(--td26-edge),#ff493bd9,#ff593c70 20%,#ff67313b 48%,transparent 96%);
+}
+#world .td22-signal .td22-value{justify-content:space-between;gap:2px}
+#world .td22-signal .td22-value strong{font-size:17px}
+#world .td22-signal .td22-track i{transition:width .16s ease-out}
+@media(max-width:1080px),(max-height:555px){
+ #world .td22-signal .td22-value strong{font-size:15px}
+ #world .td22-signal .td26-bearing{width:17px;height:17px}
+}
+@media(max-width:540px){
+ #world .td22-signal .td22-value strong{font-size:14px}
+ #world .td22-signal .td22-detail{letter-spacing:-.3px}
+}
+@media(max-width:395px){
+ #world .td22-signal .td22-value strong{font-size:13px}
+ #world .td22-signal .td22-value em{font-size:11px}
+}
+@media(max-width:374px){
+ #world .td22-signal .td22-head{font-size:11px;gap:2px}
+ #world .td22-signal .td26-bearing{display:block;width:14px;height:14px}
+ #world .td22-signal .td22-value strong{font-size:12px}
+ #world .td22-signal .td22-value em{font-size:10px}
+ #world .td22-signal .td22-value{gap:0}
+}
+@media(prefers-reduced-motion:reduce){
+ #world .td22-signal .td22-track i{transition:none}
+}
+#world .td22-signal[data-flank]::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 20% 21% at var(--td26-other),#ff5936a3,#ff59365c 22%,transparent 92%);
+}
+#world .td22-signal[data-closing] .td26-bearing{color:#ffe7b6;filter:drop-shadow(0 0 3px #ff794e)}
+#world .td22-signal[data-bearing]::after,#world .td22-signal[data-flank]::before{
+  mask-image:linear-gradient(to right,#000 1%,#0005 5%,transparent 13% 87%,#0005 95%,#000 99%),
+             linear-gradient(to bottom,#000 1%,#0005 5%,transparent 13% 87%,#0005 95%,#000 99%);
+}
+@media(prefers-reduced-motion:no-preference){
+ #world .td22-signal[data-closing]::after{animation:td26-breathe 1.5s ease-in-out infinite alternate}
+ @keyframes td26-breathe {from{opacity:.6}to{opacity:1}}
+}
+
+
+#siege26{position:fixed;inset:0;isolation:isolate;background:#091822;color:#f8f0df;z-index:100;touch-action:none;overflow:hidden;font:600 15px/1.4 system-ui,"Microsoft YaHei",sans-serif;pointer-events:auto;font-variant-numeric:tabular-nums}
+#siege26 canvas,#siege26::after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#siege26::after{content:"";pointer-events:none;z-index:-1;background:linear-gradient(180deg,#05121ce6 0%,transparent 25%,transparent 65%,#020f18e3),radial-gradient(ellipse at 50% 49%,transparent 50%,#030c1790)}
+#siege26 :is(button,a){border:1px solid #b7cdc762;color:#edf7ee;background:#0d2329ed;border-radius:9px;padding:0 16px;min-height:43px;display:inline-flex;align-items:center;justify-content:center;font:inherit;cursor:pointer;touch-action:none;text-decoration:none}
+#siege26 :is(button,a):is(:focus-visible,:hover){border-color:#ffcf80;outline:none}
+#siege26 [hidden],#siege26:not([data-phase=live]) :is(.waveStatus,.waveInput){display:none!important}
+#siege26 header{position:absolute;left:3%;right:3%;top:max(20px,env(safe-area-inset-top));display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:10px;text-shadow:0 2px 6px #001}
+#siege26 header b,#siege26 .waveOrders strong{display:block;font-size:clamp(21px,2.1vw,34px);letter-spacing:.05em}
+#siege26 small{font-size:13px;letter-spacing:.12em;color:#f5c77b}
+#siege26 nav,#siege26 .waveInput{display:flex;align-items:center;gap:8px;justify-self:end}
+#siege26 .waveCount{text-align:center;padding:6px 24px 10px;background:linear-gradient(#251d1cec,#0a1822d4);border:1px solid #dea46d66;border-radius:12px}
+#siege26 .waveCount b{color:#ffd5a2;font-size:22px}
+#siege26 .waveCount span{font-size:13px;color:#d3dfd9}
+#siege26 .waveOrders,#siege26 .waveInput,#siege26 .waveStatus,#siege26 [role=status]{position:absolute;bottom:max(26px,env(safe-area-inset-bottom))}
+#siege26 .waveOrders{left:50%;transform:translateX(-50%);display:grid;grid-template-columns:1fr auto;column-gap:36px;align-items:center;background:linear-gradient(110deg,#0c2024fa,#07141ef5);border:1px solid #cebc926e;border-radius:15px;box-shadow:0 15px 50px #0008;width:min(850px,93%);padding:17px 24px}
+#siege26 .waveOrders p{margin:6px 0 0;font-size:14px;font-weight:500;color:#ccdad5;line-height:1.65}
+#siege26 .waveOrders button{grid-area:1/2/4/3}
+#siege26 button:is([data-wave=start],[data-wave=fire]){font-size:19px;font-weight:800;color:#322310;background:linear-gradient(120deg,#ffe1a4,#f1b462);min-height:60px;min-width:152px}
+#siege26 button:active{filter:brightness(.82)}
+#siege26 .waveStatus{left:3%;min-width:220px;display:grid;gap:3px;background:#071b24e8;border:1px solid #a4bcb14d;border-radius:10px;padding:10px 15px}
+#siege26 .waveStatus div{display:flex;gap:10px;align-items:center;font-size:13px}
+#siege26 .waveStatus meter{appearance:none;height:7px;background:#32444b;flex:1;min-width:0;border-radius:3px}
+#siege26 .waveStatus meter::-webkit-meter-bar{background:#32444b;border:none}
+#siege26 .waveStatus meter::-webkit-meter-optimum-value{background:#82d5b6}
+#siege26 .waveStatus .critical meter::-webkit-meter-optimum-value{background:#ff7451}
+#siege26 .waveStatus b{width:38px;text-align:right}
+#siege26 .waveInput{right:3%}
+#siege26 [role=status]:not(:empty){bottom:140px;left:50%;transform:translateX(-50%);font-size:14px;background:#0a1b24ed;color:#ffe2b2;padding:6px 12px;border-radius:6px;pointer-events:none;text-align:center}
+@media(max-width:850px),(max-height:540px){
+ #siege26 header{left:12px;right:12px;top:max(9px,env(safe-area-inset-top))}
+ #siege26 :is(button,a){font-size:13px;padding:0 9px;min-height:39px}
+ #siege26 nav,#siege26 .waveInput{gap:4px}
+ #siege26 .waveCount{padding:5px 10px}
+ #siege26 .waveCount b,#siege26 header b{font-size:17px}
+ #siege26 .waveOrders{padding:12px 16px;column-gap:12px}
+ #siege26 .waveOrders strong{font-size:20px}
+ #siege26 .waveOrders p{font-size:12px;margin-top:1px}
+ #siege26 button:is([data-wave=start],[data-wave=fire]){font-size:16px;min-width:108px;min-height:47px}
+ #siege26 .waveOrders,#siege26 .waveInput,#siege26 .waveStatus{bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:580px){
+ #siege26 header{grid-template-columns:1fr auto}
+ #siege26 header>div:first-child{display:none}
+ #siege26 .waveCount{justify-self:start}
+ #siege26 .waveCount span{font-size:11px}
+ #siege26 .waveOrders{display:flex;flex-direction:column;align-items:start;gap:7px}
+ #siege26 .waveOrders button{width:100%}
+ #siege26 .waveStatus{bottom:calc(68px + env(safe-area-inset-bottom));left:4%;right:4%;display:flex;min-width:0;padding:6px 9px;justify-content:space-between}
+ #siege26 .waveStatus div{gap:4px;font-size:11px}
+ #siege26 .waveStatus meter{width:34px}
+ #siege26 .waveStatus b{width:auto}
+ #siege26 .waveInput{right:4%;left:4%;width:92%;justify-self:stretch;bottom:calc(12px + env(safe-area-inset-bottom))}
+ #siege26 .waveInput button{flex:1}#siege26 .waveInput [data-wave=fire]{flex:1.5}
+}
+
+#world .speed .lens26{width:39px;font:600 13px system-ui;color:#ffda90;white-space:nowrap}
+#world .speed .lens26[aria-pressed=true],#siege26 [data-wave=lens][aria-pressed=true]{color:#ffe2a8;background:#365454}
+#siege26 .waveInput button{white-space:nowrap}
+@media(max-width:580px){
+ #world .speed .lens26{width:32px;font-size:12px}
+ #siege26 .waveInput button{padding:0 3px;min-height:46px}
+ #siege26 .waveInput [data-wave=reload]{flex:1.35}
+ #siege26 .waveInput [data-wave=fire]{min-width:85px}
+}
+@media(max-width:374px){
+ #world #time .when{flex-direction:column;align-items:center;line-height:1.05;gap:1px}
+ #world .when svg{display:none}
+ #siege26 nav :is(button,a){padding:0 5px}
+ #siege26 .waveCount{padding:5px}
+}
 </style></head>
 <body>
 <main id="world">
@@ -2896,11 +3021,11 @@ dialog.portSelect{width:min(690px,94vw)}
 <div style="letter-spacing:.48em;color:#a5d5c8;font-size:13px">FOG HARBOR</div>
 <div style="font-size:clamp(36px,7vw,78px);font-weight:700;letter-spacing:.32em;text-indent:.32em;margin:12px">雾港</div>
 <div style="font-size:16px;letter-spacing:.22em">幸存者 · 雾中的另一边</div>
-<progress id="castProgress" max="14595318" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
+<progress id="castProgress" max="14615766" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
 <div id="castNote" role="status" style="color:#aad4cb">正在载入街区和人物…</div>
 <button hidden id="castRetry" style="margin:18px auto;color:white;background:#225359;padding:10px 25px;border-radius:5px;border:none">重试</button></section>
 <script>(async()=>{
- const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-ddb21fd3ffd53ba0.bin",737280,"ddb21fd3ffd53ba0078e2741d4e933d1ee2e46b7a28ed0a9278a1d2ce92e1833"],["cast-217ae5692f00670d.bin",737280,"217ae5692f00670d38807260eadb8d8a7a7be976078454d1d24b32fc5fe06ef2"],["cast-0a6ae07341bafef7.bin",586998,"0a6ae07341bafef726da804bb97d8ada2e8359cf5298105fc219f470c293c4e4"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,3954850];
+ const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-d15d002b3ae9e2d8.bin",737280,"d15d002b3ae9e2d838ab289b8feedb81295bd59d3ee72b6534045b568b77816a"],["cast-d2144bfc9927fab7.bin",737280,"d2144bfc9927fab7cdfdc7f5bbb9f8cf0559f9561a8fc582e27c5071d11d4f72"],["cast-841e31000761dc24.bin",607446,"841e31000761dc247ce4322fcd54f7df0a37498a9471610f9dc406cbc71b40fa"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,4001110];
  const note=document.getElementById('castNote'),bar=document.getElementById('castProgress'),overlay=document.getElementById('castLoad');
  let n=0,idx=0;const parts=[];
  async function next(){
@@ -2929,7 +3054,7 @@ dialog.portSelect{width:min(690px,94vw)}
  client.textContent=new TextDecoder().decode(new Uint8Array(data,p));
  document.body.append(client);
  const deadline=performance.now()+30000;
- while(!document.querySelector('#range25[data-ready],#portRun .portMask,#creation9,#modal[open],#prologue [data-mode]')){
+ while(!document.querySelector('#siege26[data-ready],#range25[data-ready],#portRun .portMask,#creation9,#modal[open],#prologue [data-mode]')){
    if(performance.now()>deadline)throw Error('startup');
    await new Promise(resolve=>setTimeout(resolve,50));
  }
