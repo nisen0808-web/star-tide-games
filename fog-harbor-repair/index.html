@@ -2242,6 +2242,19 @@ dialog.portSelect{width:min(690px,94vw)}
 #body .fogCompact kbd{font-size:11px}
 #world.fogCompact :is(#brand,#shortcuts,#quests,#radar,#stock){display:none!important}
 #world.fogCompact:not(.noisy) #fieldkit{display:none!important}
+#aid30[hidden]{display:none}
+#aid30{pointer-events:auto;max-width:calc(100vw - 24px);padding:6px 13px;min-height:36px;border-radius:9px;border:1px solid #f7a08c;background:#391e1af5;color:#ffe8da;box-shadow:0 3px 12px #07111677;gap:9px;font-size:14px}
+#aid30 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:inherit;max-width:8em}
+#aid30 strong{font:700 16px ui-monospace,monospace;letter-spacing:.03em;color:#ffb996}
+#aid30 span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid #ffffff40;padding-left:9px}
+#aid30[data-mode="safe"]{border-color:#87cfbe;color:#c6fff1;background:#102c29f5}
+#aid30[data-mode="safe"] strong{color:#a9f4db}
+#aid30[data-mode="urgent"]{background:#7f261b;border-color:#ffcb9d}
+#aid30[data-mode="urgent"] strong{color:#fff7da}
+#world header:has(#aid30:not([hidden])) #stock{display:none}
+#world header #aid30{position:absolute;left:0;top:98px;max-width:calc(100vw - 160px)}
+@media(max-width:540px){#world header #aid30{top:68px;max-width:calc(100vw - 124px)}}
+@media(max-width:540px),(max-height:460px){#aid30{max-width:min(82vw,315px);font-size:12px;gap:5px;padding:4px 7px;min-height:32px}#aid30 b{max-width:6em}#aid30 span{font-size:12px;padding-left:5px}#aid30 strong{font-size:14px}}
 @media(pointer:coarse){#body .fogCompact kbd{display:none}}
 @media(max-width:520px){#body .fogDisplay small{flex-basis:100%;order:3}}
 #tryRun9,#focusFace9{position:absolute;top:6px;background:#102832da;border:1px solid #d4b47585;color:#fce0ac;font-size:12px;padding:5px 9px;border-radius:6px;min-height:28px}
@@ -3000,7 +3013,7 @@ dialog.portSelect{width:min(690px,94vw)}
  <aside id="fieldkit" class="box"></aside><section id="indoor" class="box"></section>
  <section id="ticker" aria-live="polite"></section>
  <div id="tip"></div>
- <div id="dock"><div id="hint"></div><nav id="tools" class="box"></nav></div>
+  <div id="dock"><button id="aid30" data-cmd="serum" hidden><b></b><strong></strong><span></span></button><div id="hint"></div><nav id="tools" class="box"></nav></div>
  <div id="shortcuts"></div><div id="brand">雾港 <b>最后电波</b><small>FOG HARBOR</small></div>
  <div id="joystick"><div></div></div><div id="touch"></div>
  <div id="pauseTag" hidden>已暂停</div>
@@ -3021,11 +3034,11 @@ dialog.portSelect{width:min(690px,94vw)}
 <div style="letter-spacing:.48em;color:#a5d5c8;font-size:13px">FOG HARBOR</div>
 <div style="font-size:clamp(36px,7vw,78px);font-weight:700;letter-spacing:.32em;text-indent:.32em;margin:12px">雾港</div>
 <div style="font-size:16px;letter-spacing:.22em">幸存者 · 雾中的另一边</div>
-<progress id="castProgress" max="14638835" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
+<progress id="castProgress" max="14639906" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
 <div id="castNote" role="status" style="color:#aad4cb">正在载入街区和人物…</div>
 <button hidden id="castRetry" style="margin:18px auto;color:white;background:#225359;padding:10px 25px;border-radius:5px;border:none">重试</button></section>
 <script>(async()=>{
- const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-cafb2bbf368b9919.bin",737280,"cafb2bbf368b99192a2c04354d4c981a6eefa5444328759d35e9c714b2f60752"],["cast-4ac165441809b418.bin",737280,"4ac165441809b4181c96c889e39617377c39ad5d2670491f654474808a2c9dcd"],["cast-e092395cad6a660f.bin",630515,"e092395cad6a660f00efb4f306c9674985d6f9dc73dd21680dd637efca6ca051"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,4055568];
+ const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-6c4508ba909b8ea4.bin",737280,"6c4508ba909b8ea496dbaeab5524cfd50dfd00d2d3384333494f74115c74633d"],["cast-366d0c25dafc95aa.bin",737280,"366d0c25dafc95aa9962c5e82fd8acb770a17bf56c10fe8d00c872e8e26d6473"],["cast-c226dbeed16827db.bin",631586,"c226dbeed16827db5ec566a9904c229e8d65a9e08d77054db394a3ce89b7f7e0"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,4058501];
  const note=document.getElementById('castNote'),bar=document.getElementById('castProgress'),overlay=document.getElementById('castLoad');
  let n=0,idx=0;const parts=[];
  async function next(){
