@@ -2584,6 +2584,81 @@ dialog.portSelect{width:min(690px,94vw)}
 .utilityMeter span{background:#e5ecf223;margin:8px 0;overflow:hidden}
 .utilityMeter i{background:currentColor}
 @media(max-width:440px){.utilityMeters{gap:7px}.utilityMeter{padding:8px}.utilityMeter small{font-size:12px}}
+
+/* Live perimeter alert. Keep a clear strip for the action rail at the right. */
+#world .td22-signal{
+  --td22-accent:#ffdc97;
+  position:absolute;right:68px;top:246px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:5px;width:158px;
+  pointer-events:auto;touch-action:manipulation;cursor:pointer;text-align:left;
+  border:1px solid #e7ce9873;border-radius:9px;padding:9px 11px;
+  background:linear-gradient(155deg,#193739f5,#0c232ef5 80%);
+  box-shadow:0 4px 14px #0218194d,inset 0 1px #fff1;
+  color:#fff5dc;line-height:1.15;font-size:13px;font-variant-numeric:tabular-nums;
+}
+#world .td22-signal[hidden],#world.looking .td22-signal,#world:has(#pauseTag:not([hidden])) .td22-signal,body:has(dialog[open]) #world .td22-signal{display:none}
+#world .td22-signal[data-phase="active"]{--td22-accent:#ffac83;border-color:#f7a77f88;background:linear-gradient(145deg,#462d29f5,#17272cef 80%)}
+#world .td22-signal:is(:hover,:focus-visible){border-color:var(--td22-accent);outline:1px solid var(--td22-accent);outline-offset:2px}
+.td22-head,.td22-value{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.td22-head{color:var(--td22-accent);font-size:13px}
+.td22-head svg:last-child,.td22-value em{margin-left:auto}
+.td22-value strong{font-size:21px;line-height:1.2}
+.td22-value em{font-style:normal;color:#ebf0da;font-size:14px;font-weight:700}
+.td22-track{height:3px;background:#d5f1fa26;border-radius:2px;overflow:hidden}
+.td22-track i{display:block;height:100%;background:var(--td22-accent)}
+.td22-detail{font-size:12px;color:#d8e6db;white-space:nowrap}
+@media(max-width:1080px){
+  #world .td22-signal{top:214px;right:58px;width:132px;padding:8px}
+}
+@media(max-width:800px){
+  #world .td22-signal{top:216px;right:55px;width:124px}
+}
+@media(max-width:540px){
+  #world .td22-signal{top:160px;right:48px;width:min(126px,calc(100vw - 277px));padding:7px;gap:4px}
+  #world.indoors .td22-signal{top:227px}
+  .td22-head{gap:3px;font-size:12px}
+  .td22-value strong{font-size:18px}
+  .td22-value em{font-size:12px}
+  .td22-detail{font-size:11px}
+}
+@media(max-width:374px){
+  #world .td22-signal{top:284px;padding:6px 4px;right:8px;width:min(105px,calc(100vw - 238px))}
+  #world.indoors .td22-signal{top:278px}
+  .td22-head svg:first-child{display:none}
+  .td22-detail{font-size:10px;letter-spacing:-.2px}
+  .td22-value strong{font-size:16px}
+}
+@media(max-height:555px){
+  #world .td22-signal{top:76px;right:53px;width:113px;padding:6px 8px;gap:3px}
+  .td22-value strong{font-size:17px}
+  .td22-detail{font-size:11px}
+  #world.indoors .td22-signal{top:141px}
+}
+
+/* Personal guard and field-craft progression. */
+.master22{display:grid;gap:.68rem;font-size:14px;line-height:1.45}
+.master22 .head22,.master22 .path22,.master22 .foot22{display:flex;align-items:center;gap:.55rem}
+.master22 .head22,.master22 .foot22{justify-content:space-between;flex-wrap:wrap}
+.master22 .head22 b{color:#ffdb9b;font-size:17px}
+.master22 article{background:#081f2459;border:1px solid #92c7bb40;border-radius:12px;padding:12px}
+.master22 p,.master22 small{color:#bdd5cc;margin:0}
+.master22 .foot22{margin-top:8px}
+.master22 .foot22 small{flex:1 1 7rem}
+.master22 .btn{max-width:100%;margin:0}
+.master22 .range8{display:block;height:5px;background:#ffffff16;overflow:hidden;border-radius:6px}
+.master22 .range8>i{display:block;height:100%}
+.master22 .pips8{display:inline-flex;vertical-align:middle;gap:4px}
+.master22 .pips8 i{background:#d8f5ff2b;width:14px;height:5px;border-radius:4px}
+.master22 .pips8 .lit8{background:#ffcf77}
+.master22 .path22 b{font-size:16px;color:#ffda9c}
+.master22 .path22>svg{flex:none}
+
+
+.defense22-page .td22-lanes{display:flex;gap:8px;margin:12px 0}
+.defense22-page .td22-lanes span{flex:1;border-left:3px solid #eca968;background:#dd9e4612;border-radius:3px 9px 9px 3px;padding:7px 10px;display:grid;gap:2px}
+.defense22-page .td22-lanes span.td22-sent{border-color:#77c6be;background:#58bcab14}
+.defense22-page .td22-lanes strong{font-size:1.1rem;color:#ffdf91}
+.defense22-page .td22-bell{background:#0a202555;border:1px solid #86bdad44;border-radius:12px;margin:12px 0;padding:10px 12px;overflow-wrap:anywhere}
+.defense22-page .td22-bell summary{color:#aee1d6;font-weight:700;cursor:pointer}
 </style></head>
 <body>
 <main id="world">
@@ -2622,11 +2697,11 @@ dialog.portSelect{width:min(690px,94vw)}
 <div style="letter-spacing:.48em;color:#a5d5c8;font-size:13px">FOG HARBOR</div>
 <div style="font-size:clamp(36px,7vw,78px);font-weight:700;letter-spacing:.32em;text-indent:.32em;margin:12px">雾港</div>
 <div style="font-size:16px;letter-spacing:.22em">幸存者 · 雾中的另一边</div>
-<progress id="castProgress" max="14566135" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
+<progress id="castProgress" max="14576615" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
 <div id="castNote" role="status" style="color:#aad4cb">正在载入街区和人物…</div>
 <button hidden id="castRetry" style="margin:18px auto;color:white;background:#225359;padding:10px 25px;border-radius:5px;border:none">重试</button></section>
 <script>(async()=>{
- const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-455c809d23cf9af5.bin",737280,"455c809d23cf9af579e716580fc352d2709f2b74d1ff06c25be1f40f7185d012"],["cast-0f1353a73b3f913d.bin",737280,"0f1353a73b3f913db59f726f6c3518c52ce1c920912c1e70397b56f49b1bc516"],["cast-501577de9c5e19f5.bin",557815,"501577de9c5e19f58632bcdf9bbadd220c74ff72bafa9fd6cf69ab163b5f2f27"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,3887321];
+ const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-3ae804ffbd2e06d6.bin",737280,"3ae804ffbd2e06d63f301ea9c6f60f5a72afeb8566b28149eb3317c4d4b1b95b"],["cast-6ce5f6215b3291f8.bin",737280,"6ce5f6215b3291f82cad0e90f56b6d8038b42d14800624b50e85cac26f7af84b"],["cast-e7c679b066407759.bin",568295,"e7c679b066407759dabb83dd5de9d0e8487570acd2695c042b15a3729b9d42dd"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,3910520];
  const note=document.getElementById('castNote'),bar=document.getElementById('castProgress'),overlay=document.getElementById('castLoad');
  let n=0,idx=0;const parts=[];
  async function next(){
