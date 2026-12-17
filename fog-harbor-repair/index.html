@@ -3394,6 +3394,168 @@ dialog.portSelect{width:min(690px,94vw)}
  #world #condition span{font-size:10px}
  #world #condition svg{width:11px;height:11px}
 }
+
+/* City instruments. Keep the map and the controls on separate contrast levels. */
+#world{
+ --hull:linear-gradient(125deg,#132f3cf2,#0c2430e8 56%,#101f2ce6);
+ --rim:inset 0 1px #f7d59770,inset 0 -1px #9fcfcf4a,0 2px 7px #020e1947;
+ --glass38:linear-gradient(#23475288,#1635416b);
+ --line38:#baded229
+}
+#world #tools{
+ background:linear-gradient(#1b3945eb,#091f2af7 55%,#081722f5);
+ box-shadow:var(--rim),inset 0 0 0 1px #b7dad429
+}
+#world #tools button:first-child{
+ background:linear-gradient(#ffe1a1,#f2b75f 74%,#f1aa51);
+ box-shadow:inset 0 1px #fff2cd,inset 0 -2px #8e5e32aa,0 1px 4px #060d18a6
+}
+#world #tools button:not(:first-child,.lessonTarget) svg{color:#ffdc9f}
+#world #fieldkit .fieldActions button{
+ border-radius:5px;background:linear-gradient(#345766cf,#193746d4);
+ box-shadow:inset 0 1px #cee6f334,inset 0 -1px #97c2c54d
+}
+#world #fieldkit .fieldActions button:first-child{
+ color:#d6ffeb;background:linear-gradient(#327769df,#194e50e6);box-shadow:inset 0 1px #a6f9d54d,inset 0 -1px #8be8d9a6
+}
+#world #fieldkit #quick button:not(.lit,.warn,.lessonTarget){
+ background:var(--glass38);box-shadow:inset 0 1px #cedfd51c;
+ color:#e5eeeb;border-radius:4px
+}
+#world #fieldkit #quick button.wx9:not(.lit,.warn,.lessonTarget){color:#a6e5ec}
+#world #fieldkit :is(.fieldActions,#quick) button:not(.lit,.warn,.lessonTarget):is(:hover,:focus-visible){
+ color:#ffe0a8;background:#315764;box-shadow:inset 0 0 0 1px #b4dac9a1
+}
+#world .speed button[aria-pressed=true]{color:var(--foam);background:#2c6b65a3}
+#world #indoor .btn:not(.warn):not(:hover){box-shadow:inset 0 0 0 1px #c6dad329;background:#619ca022}
+#world #indoor .btn.good:not(.warn):not(:hover){box-shadow:inset 0 0 0 1px #e4c58857;background:#d5aa4b1c}
+#world #touch button{
+ color:#ffe2ac;border-color:#122e38;background:linear-gradient(#1b414dd9,#091b2cd9);
+ box-shadow:inset 0 0 0 1px #c2efe1a1,inset 0 0 0 4px #8abeb716,0 3px 8px #03152357
+}
+#world #touch button:last-child{box-shadow:inset 0 0 0 1px #ffc98ebb,inset 0 0 0 4px #ffc98e15,0 3px 8px #03152357}
+#world #joystick{
+ background:radial-gradient(circle,#0c2a3433 35%,#0c263358 62%,#b3e1dc21 64%,#12303b59 67%);
+ box-shadow:inset 0 0 0 2px #08273977,0 2px 6px #04172136;border-width:1px
+}
+#world #joystick div{
+ background:radial-gradient(circle at 46% 28%,#ffe09aab,#88653fba 90%);border:1px solid #ffe4b5;
+ box-shadow:inset 0 0 0 3px #5447294f,0 2px 5px #0b1b2666
+}
+#world #pauseTag{background:#0c202deb;color:#ffe3ae;border:1px solid #f3d39761;letter-spacing:.08em}
+@media(min-width:801px) and (min-height:556px){
+ #world{--shore:linear-gradient(90deg,#071a27f2,#0b2430e3 58%,#092330bf 80%,transparent)}
+ #world .identity .portrait{box-shadow:0 0 0 3px #0c2230,0 0 0 4px #ffda8f9c,0 3px 13px #030b13ab}
+ #world #stock,#world #time{border-radius:8px}
+ #world #questBtn{border-color:#d8c68c55}
+ #world #mission button{font-variant-numeric:tabular-nums}
+ #world #quick{border:none}
+ #world #fieldkit #quick{padding-top:0;margin-top:5px}
+ #world .kitLine{border-color:var(--line38)}
+ #world #tools button:not(:first-child){box-shadow:-5px 0 0 -4px var(--line38)}
+ #world #tools kbd{top:1px}
+}
+@media(min-width:1081px) and (min-height:556px){
+ #world #fieldkit{width:258px}
+ #world #quick button{padding-inline-start:5px;gap:4px}
+ #world #quick kbd{margin-left:auto;margin-right:3px}
+ #world #fieldkit .fieldActions kbd{top:1px;right:3px}
+ #world #time{padding-left:12px}
+}
+/* A pair of equal-height instruments. Place stock below the clock and above
+   the room actions, so the search area starts one row earlier. */
+@media(max-width:540px) and (min-height:556px){
+ #world{
+  --identity38:clamp(145px,41vw,164px);
+  --kit38:clamp(162px,50vw,202px);
+  --right38:calc(var(--kit38) + 14px);
+  --top38:74px
+ }
+ #world header{gap:6px}
+ /* The bite alert moves from the dock into the header on phones. Give it
+    its own row instead of covering the room and field commands. */
+ #world:has(header #aid30:not([hidden])){--top38:112px}
+ #world header #aid30{inset:66px 0 auto;max-width:none}
+ #world:not(.fogCompact) header:has(#aid30:not([hidden])) #stock{display:inline-flex}
+ #world .identity{width:var(--identity38);height:60px;flex:none;padding:4px 6px;align-items:center}
+ #world .vitals{min-width:0}
+ #world #time,#world #stock{width:calc(100% - var(--identity38) - 6px);max-width:none}
+ #world #time{height:31px;min-height:0;gap:2px;padding:1px 4px;justify-content:space-between}
+ #world .speed{gap:0;padding-left:1px}
+ #world .speed button{height:28px;width:clamp(23px,7.3vw,32px);border-radius:4px}
+ #world #time .when{gap:2px;flex:auto;justify-content:center}
+ #world #stock{
+  top:34px;left:auto;right:0;min-height:26px;padding:2px;justify-content:space-evenly;
+  overflow-x:auto;scrollbar-width:none;border-radius:5px;box-shadow:inset 0 -1px #a5cccc5e,0 1px 5px #04162357
+ }
+ #world #stock span{flex:none;gap:1px;font-size:clamp(10px,2.9vw,12px);padding:0 clamp(1px,calc(3vw - 10px),4px)}
+ #world #stock svg{width:clamp(12px,3.9vw,18px);height:17px}
+ #world.indoors #fieldkit,#world:not(.indoors) #fieldkit{
+  width:var(--kit38);top:var(--top38);padding:4px;background:linear-gradient(115deg,#0b2431e3,#0c2432bd)
+ }
+ #world #fieldkit .fieldActions button{padding:4px 0;gap:2px;min-height:28px}
+ #world #fieldkit .fieldActions svg{width:17px;height:17px}
+ #world #fieldkit .kitLine{padding:0 0 0 2px;margin-top:2px;border:0}
+ #world #fieldkit #quick:not(:empty){gap:2px;padding:0;margin-top:2px;border:0}
+ #world #fieldkit #quick button{min-height:clamp(24px,3.1dvh,29px);padding:2px 0}
+ #world.indoors #indoor{
+  top:var(--top38);left:var(--right38);width:calc(100vw - var(--right38) - 8px);gap:4px;
+  padding:4px;background:linear-gradient(145deg,#112e3be8,#0c2230d9)
+ }
+ #world.indoors #indoor b{
+  min-height:30px;display:grid;place-items:center;padding-right:31px;text-wrap:balance;
+  font-size:12px;word-break:keep-all;overflow-wrap:anywhere
+ }
+ #world.indoors #indoor>span:has(+[data-cmd^="threshold:"]){flex:1 0 calc(100% - 96px);text-align:center}
+ #world.indoors #indoor .btn:is(.peekBtn,[data-cmd=residence],[data-cmd=exit]){flex:auto}
+ #world.indoors #indoor .btn{padding:3px;min-height:28px;border-radius:5px}
+ #world.indoors #rail{top:calc(var(--top38) + 2px);right:10px;z-index:2}
+ #world:not(.indoors) #quests{
+  top:var(--top38);left:var(--right38);right:8px;max-width:none;padding:5px 6px
+ }
+ #world #questBtn{font-size:12px;min-height:23px;gap:3px;justify-content:center;text-wrap:balance}
+ #world #questBtn svg{width:16px}
+ #world:not(.indoors) #radar{top:calc(var(--top38) + 46px);right:8px;width:clamp(86px,24vw,100px)}
+ #world:not(.indoors) #rail{top:calc(var(--top38) + 46px);right:calc(clamp(86px,24vw,100px) + 13px);gap:4px}
+ #world #pauseTag{left:auto;right:8px;top:45%;transform:none;padding:4px 8px;font-size:13px}
+ #world #tools{padding:4px;gap:2px}
+ #world #tools button{width:min(14vw,58px);height:clamp(48px,6.8dvh,56px)}
+ #world #hint:not(:empty){padding:4px 6px}
+ #world #ticker,#world.indoors #ticker{width:calc(100vw - 264px);min-width:88px;left:48%}
+ #world #ticker span{padding:4px 5px}
+ #world:has(#need37:not([hidden])) #ticker{margin-bottom:56px}
+}
+@media(max-width:365px) and (min-height:556px){
+ #world header{gap:4px}
+ #world #time,#world #stock{width:calc(100% - var(--identity38) - 4px)}
+ #world #time{padding-inline:2px}
+ #world #time .when{font-size:11px;line-height:1.15}
+ #world #time .when svg{width:12px}
+ #world .speed button{font-size:11px}
+ #world .kitLine button{font-size:11px}
+ #world.indoors #indoor{gap:3px;padding:3px}
+ #world.indoors #indoor .btn{font-size:11px;padding:3px 2px}
+ #world.indoors #indoor>span{font-size:11px}
+ #world #questBtn{font-size:11px}
+ #world #questBtn svg{width:13px}
+ #world #touch{right:9px;gap:6px}
+ #world #joystick{left:10px}
+ #world #ticker,#world.indoors #ticker{width:calc(100vw - 225px);left:44%}
+}
+@media(min-width:785px) and (max-width:1080px) and (min-height:385px) and (max-height:555px){
+ #world.indoors #indoor{max-width:calc(100vw - 452px)}
+}
+@media(min-width:785px) and (max-width:910px) and (min-height:385px) and (max-height:555px){
+ #world.indoors #indoor b:has(~ .peekBtn){flex:1 0 calc(100% - 160px);text-align:center}
+}
+@media(min-width:568px) and (max-height:555px){
+ #world #ticker{margin-bottom:15px}
+ #world:has(#need37:not([hidden])) #ticker{margin-bottom:54px}
+}
+/* A wave bearing belongs below the street map, even with the bite row. */
+@media(min-width:375px) and (max-width:540px) and (min-height:556px){
+ #world:not(.indoors) .td22-signal{right:8px;top:calc(var(--top38) + 160px)}
+}
 </style></head>
 <body>
 <main id="world">
@@ -3432,11 +3594,11 @@ dialog.portSelect{width:min(690px,94vw)}
 <div style="letter-spacing:.48em;color:#a5d5c8;font-size:13px">FOG HARBOR</div>
 <div style="font-size:clamp(36px,7vw,78px);font-weight:700;letter-spacing:.32em;text-indent:.32em;margin:12px">雾港</div>
 <div style="font-size:16px;letter-spacing:.22em">幸存者 · 雾中的另一边</div>
-<progress id="castProgress" max="14694567" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
+<progress id="castProgress" max="14703768" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
 <div id="castNote" role="status" style="color:#aad4cb">正在载入街区和人物…</div>
 <button hidden id="castRetry" style="margin:18px auto;color:white;background:#225359;padding:10px 25px;border-radius:5px;border:none">重试</button></section>
 <script>(async()=>{
- const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-eb118387919767cf.bin",737280,"eb118387919767cfaeb447ce80727adcbbc58cbea5a851e0447396f657348797"],["cast-eb391998df770175.bin",737280,"eb391998df7701758544d4fa417fcb6fee83e2fec245724192e7a6f0a9189854"],["cast-85b86097cd5e3662.bin",686247,"85b86097cd5e36627564aba00d3370eb1cc820979786c56c48597bd190c9d0a7"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,4178318];
+ const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-55616aa11574e8c2.bin",737280,"55616aa11574e8c2fcc2eda01ea76f4de2a57f3ccc45b242e1a15cb54195f75b"],["cast-37b7bdb99b4469c0.bin",737280,"37b7bdb99b4469c0b4f7049866ea0fd9f040b624fb1cf8080c0c768f5d9d737c"],["cast-2688d5e09e884fac.bin",695448,"2688d5e09e884facf4f9bc59a2f702708c4eb0a136d4cb0b87eac7b38697b22f"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,4197031];
  const note=document.getElementById('castNote'),bar=document.getElementById('castProgress'),overlay=document.getElementById('castLoad');
  let n=0,idx=0;const parts=[];
  async function next(){
