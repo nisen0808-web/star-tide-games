@@ -2268,6 +2268,25 @@ dialog.portSelect{width:min(690px,94vw)}
 .loadout .model8:has(#body8[data-portrait="2d"])::before,
 .loadout .model8:has(#body8[data-portrait="2d"]) .shore8{display:none}
 .loadout .model8 #body8[data-portrait="2d"]{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;filter:none}
+/* Caption and transport share a safe area, separate from the action. */
+#prologue .fhBroadcast{background:linear-gradient(#030a1173,transparent 17%,transparent 62%,#030b1355 77%,#02080df5);text-shadow:0 1px 3px #01080d,0 2px 12px #01080d}
+#prologue .fhStation{display:none}
+#prologue .fhStory{font:540 clamp(15px,min(2.1vw,3.1dvh),34px)/1.5 system-ui,sans-serif;min-height:1.55em;margin-bottom:max(4.7dvh,22px);width:93%;text-align:center;letter-spacing:.06em;text-wrap:balance}
+#prologue .fhStory div{position:absolute;left:max(5vw,env(safe-area-inset-left));top:max(7.7dvh,env(safe-area-inset-top));color:#f4debb;font:500 clamp(11px,1vw,17px)/1.6 system-ui;letter-spacing:.21em;border-left:2px solid #ffc47b;padding-left:.85em}
+#prologue .fhStory p{color:#fff6df;text-shadow:0 1px 3px #000,0 1px 10px #000,0 1px 28px #000}
+#prologue .fhFilmBar{border-top-color:#d1e8ed3b}
+#prologue .fhTrack{box-shadow:0 0 8px #ffb95877}
+#prologue .fhFilmKeys button:focus-visible{outline:1px solid #ffd9a1;outline-offset:-2px}
+#prologue .fhFilmKeys button[data-film=skip]{margin-left:auto;color:#ffda9c}
+#prologue .fhFilmKeys button[aria-pressed=true]{color:#93e7da}
+@media(max-width:620px){
+ #prologue .fhStory{font-size:clamp(15px,4.1vw,21px);min-height:3em;margin-bottom:max(5dvh,30px);letter-spacing:.02em}
+ #prologue .fhFilmKeys small{font-size:11px;top:-23px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #prologue .fhStory{min-height:1.5em;font-size:14px;margin-bottom:2dvh}
+ #prologue .fhFilmKeys small{position:static}
+}
 </style>
 <style>/* Character fitting room. The preview and vital stats stay together. */
 #creation9{--cMint:#a6ebd4}
@@ -3080,11 +3099,11 @@ dialog.portSelect{width:min(690px,94vw)}
 <div style="letter-spacing:.48em;color:#a5d5c8;font-size:13px">FOG HARBOR</div>
 <div style="font-size:clamp(36px,7vw,78px);font-weight:700;letter-spacing:.32em;text-indent:.32em;margin:12px">雾港</div>
 <div style="font-size:16px;letter-spacing:.22em">幸存者 · 雾中的另一边</div>
-<progress id="castProgress" max="14649259" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
+<progress id="castProgress" max="14663137" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
 <div id="castNote" role="status" style="color:#aad4cb">正在载入街区和人物…</div>
 <button hidden id="castRetry" style="margin:18px auto;color:white;background:#225359;padding:10px 25px;border-radius:5px;border:none">重试</button></section>
 <script>(async()=>{
- const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-aa67e7bdd1aedd3a.bin",737280,"aa67e7bdd1aedd3afdd4634b8ef2b8a965357206c2ace988e4beaf8c5d788c54"],["cast-2dd90fc00bc758c6.bin",737280,"2dd90fc00bc758c621fe071ff56ac411d34cb4fa22447111809ca432ead7bd71"],["cast-80f2f4504da70edf.bin",640939,"80f2f4504da70edfa8d94d3f7c09fa3a3de482199c83a62319d31364c0ad1c5e"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,4074763];
+ const files=[["cast-a6a51654d7bd9cda.bin",737280,"a6a51654d7bd9cdab6c6e74120ca8e6098cde1329893cdeb475ae5e1a901216f"],["cast-7cebd8ddd877ea41.bin",737280,"7cebd8ddd877ea4176e284817d8cc5fa604502be7971519adf13e912f9738cf5"],["cast-bcce38d637355e12.bin",737280,"bcce38d637355e12da88e7fe3bfe8dfd851faa7eca0bd96281e5a48bc9c246a6"],["cast-a2566740b23d7ec8.bin",737280,"a2566740b23d7ec8c6bbaf164066022f1006653d5c5e8c9d56e5e839cf070adb"],["cast-dc6867035756732e.bin",737280,"dc6867035756732e22536b9d1655e859e7a8852e857b7cd670cd32358543ca40"],["cast-9627ac7e6f317e72.bin",737280,"9627ac7e6f317e7254b795c466f6220de9b7068c35eac1dd14b13c4da8e878f6"],["cast-6f0c5789d4737533.bin",737280,"6f0c5789d47375338b06d0c30d86d920513f467e1777aa884520e1395b97f38a"],["cast-69208341d25a9cb6.bin",737280,"69208341d25a9cb61be35004225d4c2f89417923b7b8c94e332c3c475314d167"],["cast-10ea43ecd14f217d.bin",737280,"10ea43ecd14f217d005372b42cb0dacd25e6325952a25f6f556d76fbb4773997"],["cast-147096967e1d82a4.bin",737280,"147096967e1d82a4d840fc55fe72a136350226f1ba660bc879bda8d3c723b74d"],["cast-eecbf6533596fac5.bin",737280,"eecbf6533596fac569d3a66335fd9bc1d97d81a3386dacd0c9db788e434c68df"],["cast-f019826c015d7445.bin",737280,"f019826c015d7445ddf309e52109c993340af635788458e0769432211a04a602"],["cast-3c9b2e8e2c87be26.bin",737280,"3c9b2e8e2c87be26044da185cd8c9bc7f5ed3ef32bc0e13c9353e620d5fe8f3e"],["cast-d50e8943835db960.bin",737280,"d50e8943835db960e662606f43a752d52086c7d924b87df67a5b410ca05abff2"],["cast-5753d48353c0c017.bin",737280,"5753d48353c0c0178340ad026aa9a93de953f378a4488d81863ba03342aab8e3"],["cast-d0bf500fdaaf7d76.bin",737280,"d0bf500fdaaf7d766bb82a81464487e88f065599be71de661712743511524ff3"],["cast-408ca22e66c685cb.bin",737280,"408ca22e66c685cb975e9f73fa897fe5439f825feeb8fb2e9460127d36c5d853"],["cast-5cd096575d4d3df6.bin",737280,"5cd096575d4d3df610a9a4d38e8518b634226e10e1b1c2942e938f0f5375913a"],["cast-41d2f860c18ec869.bin",737280,"41d2f860c18ec8694bb16c798771741a61498da5ef91584de1f38e7227fd36bc"],["cast-e161996fe6e361cf.bin",654817,"e161996fe6e361cfc6b340f8dbf3489a03959e6f64fcf54bca4722f74795c5a1"]],sizes=[7481276,6476720,7339616,404782,405620,366264,363712,394628,406982,460214,476480,4105210];
  const note=document.getElementById('castNote'),bar=document.getElementById('castProgress'),overlay=document.getElementById('castLoad');
  let n=0,idx=0;const parts=[];
  async function next(){
