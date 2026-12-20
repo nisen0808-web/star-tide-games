@@ -66,3 +66,23 @@ evaluate('world = JSON.parse(JSON.stringify(world))');
 check();
 check('rest', {});
 console.log('Browser kernel = world-engine ' + sdk.version + ' across ' + step + ' ticks including restore');
+
+// Comparing serialized worlds alone would miss NaN on both sides (it becomes null).
+const { createEvent } = require(join(worldRoot, 'core/schema'));
+const { setRelationshipValue } = require(join(worldRoot, 'core/relationship-engine'));
+const social = JSON.parse(worker.seedJson);
+setRelationshipValue(social, 'islander_2', 'islander_0', 'trust', 60);
+social.events.push(createEvent({
+  id: 'parity-social', type: 'entity.interacted', actorIds: ['islander_0', 'islander_1'],
+}));
+worker.socialJson = JSON.stringify(social);
+sdk.advanceDeterministicBatch(social, 1);
+evaluate('const social = JSON.parse(socialJson); Kernel.advance(social)');
+for (const state of [social, evaluate('social')]) {
+  const change = state.memory.find(({ payload }) => payload?.reason === 'relationship.propagated'
+    && payload.fromId === 'islander_2' && payload.toId === 'islander_1');
+  assert.equal(change?.payload.changes.trust, 0.2);
+  assert.equal(change?.payload.changes.affection, 0.2);
+}
+same('propagated relationship', evaluate('JSON.stringify(social)'), social);
+console.log('Kernel parity: finite relationship changes on both sides');

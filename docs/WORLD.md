@@ -82,7 +82,7 @@ async function travel(session: WorldSession, locationId: string) {
 
 ### 连接自己的服务
 
-将构建后的页面和 [Phyrex 世界服务](https://github.com/nisen0808-web/Phyrex/tree/8e504905e2f9e9bd1d1b61c6a5828c1ef5fe816e/world-engine) 放在同一 HTTPS 源下，可通过反向代理转发下列路由。本机开发也可用 HTTP 回环地址。需要已运行的世界、可用会话、存活的受控角色以及持续执行的世界调度器。
+将构建后的页面和 [Phyrex 世界服务](https://github.com/nisen0808-web/Phyrex/tree/e97797d248803f9d85fadc78785280793308dbee/world-engine) 放在同一 HTTPS 源下，可通过反向代理转发下列路由。本机开发也可用 HTTP 回环地址。需要已运行的世界、可用会话、存活的受控角色以及持续执行的世界调度器。
 
 | 请求 | 用途 |
 | --- | --- |
@@ -110,6 +110,6 @@ npm run test:living
 
 ## 维护上游版本
 
-`vendor/Phyrex` 是固定版本的 Git 子模块。当前基线为 [8e50490](https://github.com/nisen0808-web/Phyrex/commit/8e504905e2f9e9bd1d1b61c6a5828c1ef5fe816e)。原仓库保持独立，常规 RPG 构建不依赖子模块。
+`vendor/Phyrex` 是固定版本的 Git 子模块。当前基线为 [e97797d](https://github.com/nisen0808-web/Phyrex/commit/e97797d248803f9d85fadc78785280793308dbee)。该版本修复了关系传播可能将非有限数值写入记忆、导致存档失败的问题。原仓库保持独立，常规 RPG 构建不依赖子模块。
 
 [构建脚本](../scripts/build-kernel.mjs) 从上游引入模拟、行动、物品和玩家视图，并从同时包含服务器逻辑的模块中按函数名提取确定性运行所需代码。数据库、账号管理与服务器代码留在服务端。升级时应同时核对函数依赖、[浏览器哈希实现](../scripts/kernel-sha256.cjs)、[岛屿模板](../scripts/seed-island.mjs) 和存档兼容性。更新子模块引用与 `scripts/world-root.mjs` 的版本记录后，重新运行所有测试。
