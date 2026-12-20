@@ -3716,34 +3716,36 @@ dialog.portSelect{width:min(690px,94vw)}
 <div style="letter-spacing:.48em;color:#a5d5c8;font-size:13px">FOG HARBOR</div>
 <div style="font-size:clamp(36px,7vw,78px);font-weight:700;letter-spacing:.32em;text-indent:.32em;margin:12px">雾港</div>
 <div style="font-size:16px;letter-spacing:.22em">幸存者 · 雾中的另一边</div>
-<progress id="castProgress" max="12419158" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
-<div id="castNote" role="status" style="color:#aad4cb">正在载入街区和人物…</div>
+<progress id="castProgress" max="2032646" value="0" style="margin:36px auto 14px;width:min(70vw,340px);height:6px;accent-color:#ffdc91"></progress>
+<div id="castNote" role="status" style="color:#aad4cb">正在载入雾港…</div>
 <button hidden id="castRetry" style="display:none;margin:18px auto;color:white;background:#225359;padding:10px 25px;border-radius:5px;border:none">重试</button></section>
 <script>(async()=>{
- const files=[["cast-ada2f7c668ea0f99.bin",737280,"ada2f7c668ea0f9917fdbd7327af177116f0e1ba08640d0a29bb2e2e89e7b2b1"],["cast-c9af1989b17407ad.bin",737280,"c9af1989b17407ad5812e0ee61f1d06a5eea1f81dc844eb540049bdb7635ce18"],["cast-6bda23ea138782cb.bin",737280,"6bda23ea138782cb3436c61982e91fa07a345a045467b3b8e5046624733d7a82"],["cast-e6ba177e174073ec.bin",737280,"e6ba177e174073ec586a66915d70346a3cb6050931db675edbbfc8fd390062e2"],["cast-aebc6592a0327041.bin",737280,"aebc6592a03270414c3d5349d899c8e47decb741fb6806d1ed4e9cb213a5a800"],["cast-ed217520fbc9f203.bin",737280,"ed217520fbc9f20345596086a82bcf2e6bfb1e91bf0d8bb2ae5fa42062d4309b"],["cast-556e49fd792003ae.bin",737280,"556e49fd792003aebe290ea80fd533626b2970cb917f9d02f45035fa5c6e5a0c"],["cast-f424e353d8f79566.bin",737280,"f424e353d8f79566a9ef57c3d9ffe48be8ae21590d82e2c3516a0d083fd9f57b"],["cast-28fe5e8da3c8e339.bin",737280,"28fe5e8da3c8e339deb87daab32fe62de56d9e5cbbf10775973e8a9e6e6c310c"],["cast-b7ed2c0cae065ffa.bin",737280,"b7ed2c0cae065fface2f3a16d6829d4f68d821bdfa07718c252a9f88b97954bb"],["cast-8a2908ca3906811b.bin",737280,"8a2908ca3906811b2a293ac069e9f96465d09b563d6c1f6f0ea1263180f336ea"],["cast-4f1843e4aa2f7bc6.bin",737280,"4f1843e4aa2f7bc6c8fc7fc563c70b97bdca52f768102ea330346e443a8b9063"],["cast-716c3661dc5a48e7.bin",737280,"716c3661dc5a48e7c073badbee5a76974e7aa84135e176dc146d7d9a9a60929a"],["cast-051a82d85b3b8f75.bin",737280,"051a82d85b3b8f75d8c802edfaa6ae9cd120433ccc35e4f303de54dbf9c2e8da"],["cast-38aeb3c1b6e39249.bin",737280,"38aeb3c1b6e39249af7a1af2aeaa8552e5f938ff1c5cb4aafb265f06597bff36"],["cast-438ceeedb90d4150.bin",737280,"438ceeedb90d41503231ccd8617a717b65c338344219e89b45d5dcd3763ffd14"],["cast-04932911765d0a8e.bin",622678,"04932911765d0a8eb02e95e23f21f56ab4509a2414927b68b1fe906dda918480"]],sizes=[7481340,6476784,7339680,404782,405620,366264,363712,394628,406982,460214,476480,4783805];
+ const files=[["cast-fa18aa35d110fb66.bin",737280,"fa18aa35d110fb667c04054c81b994ec8f62c8cfef21023c2349b77a1b866478"],["cast-9dfada0188671b55.bin",737280,"9dfada0188671b5595a2d60249b65de483c0ea64920ac9aeed5d6fc3438b31f6"],["cast-8e05d7e3dde7201e.bin",558086,"8e05d7e3dde7201ef075c3a680d2a12506fdd05524c3a463b04416a548a17abf"]],sizes=[4831507];
  const note=document.getElementById('castNote'),bar=document.getElementById('castProgress'),overlay=document.getElementById('castLoad');
  const retry=document.getElementById('castRetry'),parts=[];
  let n=0;
  const progress=()=>Math.floor(n*100/bar.max)+'%';
+ async function checked([name,size,hash],reload,timeout){
+   const res=await fetch('./'+name,{credentials:'omit',mode:'same-origin',redirect:'error',
+     cache:reload?'reload':'default',signal:AbortSignal.timeout(timeout)});
+   if(!res.ok)throw Object.assign(Error(name+' HTTP '+res.status),{http:res.status});
+   const part=await res.arrayBuffer();
+   if(part.byteLength!==size)throw Error(name+' incomplete');
+   const sum=await crypto.subtle.digest('SHA-256',part);
+   if(Array.from(new Uint8Array(sum),x=>x.toString(16).padStart(2,'0')).join('')!==hash)throw Error(name+' mismatch');
+   return part;
+ }
+ function retryable(error){return !error.http||[408,429,500,502,503,504].includes(error.http)}
  async function download(i,manual){
-   const [name,size,hash]=files[i];
+   const size=files[i][1];
    for(let attempt=0;attempt<3;attempt++){
-     let transient=true;
      try{
-       const res=await fetch('./'+name,{credentials:'omit',cache:manual||attempt?'reload':'default',signal:AbortSignal.timeout(60000)});
-       if(!res.ok){
-         transient=[408,500,502,503,504].includes(res.status);
-         throw Error(name+' HTTP '+res.status);
-       }
-       const part=await res.arrayBuffer();
-       if(part.byteLength!==size)throw Error(name+' incomplete');
-       const sum=await crypto.subtle.digest('SHA-256',part);
-       if(Array.from(new Uint8Array(sum),x=>x.toString(16).padStart(2,'0')).join('')!==hash)throw Error(name+' mismatch');
+       const part=await checked(files[i],manual||attempt,30000);
        parts[i]=part;bar.value=n+=size;
-       note.textContent='正在载入街区和人物　'+progress();
+       note.textContent='正在载入雾港　'+progress();
        return true;
      }catch(error){
-       if(!transient||attempt===2){console.error(error);return false}
+       if(!retryable(error)||attempt===2){console.error(error);return false}
        note.textContent='正在重试未完成的资源　'+progress();
        await new Promise(resolve=>setTimeout(resolve,700*2**attempt));
      }
@@ -3770,14 +3772,38 @@ dialog.portSelect{width:min(690px,94vw)}
  }
 
 
- note.textContent='正在准备角色动作…';
+ note.textContent='正在准备街区…';
  const data=await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  if(data.byteLength!==sizes.reduce((a,b)=>a+b,0))throw Error('pack length');
  let p=0;
- for(const [i,id] of ["m","f","z","m30","f30","m18","f18","m50","f50","m78","f78"].entries()){
+ for(const [i,id] of [].entries()){
    const a=new Uint8Array(data,p,sizes[i]),slice=[];
    for(let k=0;k<a.length;k+=24576)slice.push(String.fromCharCode(...a.subarray(k,k+24576)));
    document.getElementById('cast-'+id).textContent=btoa(slice.join(''));p+=a.length;
+ }
+ // Bound optional fetches separately from critical boot. On slow connections
+ // the game keeps the classic cast and illustrated fallback until ready.
+ const media={"m":[7481340,[["cast-ada2f7c668ea0f99.bin",737280,"ada2f7c668ea0f9917fdbd7327af177116f0e1ba08640d0a29bb2e2e89e7b2b1"],["cast-c9af1989b17407ad.bin",737280,"c9af1989b17407ad5812e0ee61f1d06a5eea1f81dc844eb540049bdb7635ce18"],["cast-6bda23ea138782cb.bin",737280,"6bda23ea138782cb3436c61982e91fa07a345a045467b3b8e5046624733d7a82"],["cast-dcbe262b903d0d3d.bin",269948,"dcbe262b903d0d3ddbf6e02a3fb777b4e20fc6583bcda3c4bdf1ab3abaca0c88"]]],"f":[6476784,[["cast-a95025e2ad2799fa.bin",737280,"a95025e2ad2799fae82c3529a79e32c08327282b8aab0497535c8696f8c1adcd"],["cast-2b6137b0c3950ce2.bin",737280,"2b6137b0c3950ce2af8dbac042b449770dc0e49a1276bc2d5bbc54cc961f82dc"],["cast-f14d8d2557fed9a2.bin",596434,"f14d8d2557fed9a2d59883c202c03faf1df14b62ec54557543590364d8f9aa64"]]],"z":[7339680,[["cast-119541cc27c16476.bin",737280,"119541cc27c16476902ab858cd58906cf0024c16d9536ee54e30c3345c7d1d83"],["cast-9c25dd0a0354d410.bin",737280,"9c25dd0a0354d410f0477cb9714d476bb6ae31ab7413b1ce33c8b8c9e3a0fe41"],["cast-ef70e3af756ee1f3.bin",737280,"ef70e3af756ee1f367b62a8223a476bba6c45c1a9a7b183bc63de08e51f0076b"],["cast-4528f70a56738f92.bin",360352,"4528f70a56738f92477d840fa59e3949cffd0f541924ad50f107d10928f1ae3d"]]],"m30":[404782,[["cast-612acdafaad6548f.bin",404773,"612acdafaad6548f9cb2d91c649879a5b04500b83c07c941398c4d81b029b600"]]],"f30":[405620,[["cast-0b1dfd5d3960b9af.bin",405610,"0b1dfd5d3960b9afb8f05c33c577feefffe992680b9beac3aedd3eae14268237"]]],"m18":[366264,[["cast-d81e035f36816f04.bin",366247,"d81e035f36816f04e0dadd039881f9de50879d8cdafebab940e7628471cace39"]]],"f18":[363712,[["cast-f3a9ea1c668deb63.bin",363696,"f3a9ea1c668deb63e82ec9a3e26c2ca9953518892a60e57af50f2955d22721b7"]]],"m50":[394628,[["cast-f9a289d919191609.bin",394619,"f9a289d9191916093b76414732aaf50ed2e7f0fddd3eeff4305ab50a99019a5c"]]],"f50":[406982,[["cast-b6dc391989113f74.bin",406974,"b6dc391989113f74a70b2987406ce96d081eec85c693d315c68d12a8bdb8661e"]]],"m78":[460214,[["cast-59d4b41354aaf4a2.bin",460234,"59d4b41354aaf4a2695876f0c020a588fd81676c7196ffe9e906c096c2cea4da"]]],"f78":[476480,[["cast-1270e2ade432014b.bin",476499,"1270e2ade432014b998afdc0338a61391b3922664b90dfbf1dd282cdc77ed7d8"]]]};
+ let open;
+ if(Object.keys(media).length){
+   const painted=new Promise(resolve=>{open=resolve});
+   const wait=()=>new Promise(r=>setTimeout(r,0));
+   globalThis.harborStream79=async(id,queue)=>{
+     await painted;
+     const [length,segments]=media[id];
+     const chunks=await Promise.all(segments.map(segment=>queue.run(async()=>{
+       try{return await checked(segment,false,13000)}
+       catch(err){
+         if(!retryable(err))throw err;
+         return checked(segment,true,13000);
+       }
+     },id)));
+     const bytes=await new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+     if(bytes.byteLength!==length)throw Error('Invalid cast length '+id);
+     await wait();
+     return new Uint8Array(bytes);
+   };
+   globalThis.harborStream79.painted=painted;
  }
  const client=document.createElement('script');
  client.textContent=new TextDecoder().decode(new Uint8Array(data,p));
@@ -3788,6 +3814,22 @@ dialog.portSelect{width:min(690px,94vw)}
    await new Promise(resolve=>setTimeout(resolve,50));
  }
  overlay.remove();
+ if(open){
+   // Allow an initial menu frame even on a hot cache. Save-data users only
+   // fetch high detail on an interaction, never merely by viewing the menu.
+   const start=()=>{
+     removeEventListener('pointerdown',start,true);
+     removeEventListener('keydown',start,true);
+     open();
+   };
+   addEventListener('pointerdown',start,true);
+   addEventListener('keydown',start,true);
+   const direct=new URLSearchParams(location.search);
+   if(!navigator.connection?.saveData||['siege','echo','create','range'].some(k=>direct.has(k))){
+     requestAnimationFrame(()=>requestAnimationFrame(start));
+     setTimeout(start,650);
+   }
+ }
 })().catch(e=>{
  console.error(e);document.getElementById('castNote').textContent='载入失败，请检查网络并用新版 Chrome 或 Edge 重试。';
  const b=document.getElementById('castRetry');b.hidden=false;b.style.display='inline-flex';b.onclick=()=>location.reload();
